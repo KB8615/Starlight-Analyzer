@@ -1,0 +1,146 @@
+/* 1. FORCE THE BROWSER TO FILL THE VIEWPORT */
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Prevents double scrollbars */
+  background: #090a0f; /* Match the dark theme */
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto; /* This becomes the primary scrollbar */
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 2. THE MAIN WRAPPER */
+.starry-sky {
+  background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+  background-attachment: fixed;
+  min-height: 100vh; /* Takes at least the full screen height */
+  width: 100%;
+  position: relative;
+  color: #e2e8f0;
+  padding: 1rem 0 4rem; /* Top/Bottom padding for the panel */
+  font-family: "Inter", sans-serif;
+  isolation: isolate; /* Keeps z-index -1 stars inside the background layer */
+}
+
+/* 3. THE BACKGROUND LAYER - LOCKED TO VIEWPORT */
+.stars-container {
+  position: fixed; /* Stays in place while you scroll content */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 4. STATIC & TWINKLING STARS */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--duration) infinite ease-in-out;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* 5. SHOOTING STARS LOGIC */
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-45deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(-1200px) translateY(1200px) rotate(-45deg);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 180px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 1), transparent);
+  animation: shoot var(--speed) infinite ease-out;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px white);
+}
+
+/* 6. THE GLASS UI PANEL */
+.glass-panel {
+  position: relative;
+  z-index: 10;
+  max-width: 850px;
+  margin: 20px auto; /* Centered with top/bottom margin */
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* 7. NAV BUTTONS */
+.luxury-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 10px 20px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  outline: none;
+}
+
+.luxury-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.luxury-btn.active {
+  color: #fff;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive fix for smaller screens */
+@media (max-width: 900px) {
+  .glass-panel {
+    margin: 20px 15px;
+    padding: 1.5rem;
+  }
+}
