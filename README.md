@@ -39,7 +39,7 @@ Bash
 npm install
 3.	Launch the application:
 Bash
-npm start
+npm start or use npm run dev
 ________________________________________
 Security and Performance Notes
 •	CORS Policy: Configured to allow cross-origin requests for local development environments.
