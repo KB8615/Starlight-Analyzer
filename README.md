@@ -1,4 +1,4 @@
-Starlight Analyzer: Document Intelligence Suite
+Starlight Analyzer: Document Intelligence Suite 
 Starlight Analyzer is an integrated web application designed for advanced PDF processing, linguistic analysis, and automated document summarization. Built with a high-performance FastAPI backend and a React.js frontend, the platform provides a centralized interface for document lifecycle management, from initial ingestion to multi-format export.
 ________________________________________
 Technical Overview
